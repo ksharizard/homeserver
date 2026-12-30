@@ -1,23 +1,14 @@
 services:
-  tsbridge:
-    container_name: tsbridge
-    image: ghcr.io/jtdowney/tsbridge:v0.15.2
-    command: ["--provider", "docker"]
+  docktail:
+    container_name: docktail
+    image: ghcr.io/marvinvr/docktail:latest
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock # Required for label discovery
-      - tsbridge-state:/var/lib/tsbridge
+      - /run/podman/podman.sock:/var/run/docker.sock:ro
+      - /var/run/tailscale:/var/run/tailscale
     env_file:
       - .env
     environment:
-      - TS_OAUTH_CLIENT_ID=${TAILSCALE_OAUTH_CLIENT_ID}
-      - TS_OAUTH_CLIENT_SECRET=${TAILSCALE_OAUTH_CLIENT_SECRET}
-    labels:
-      - "tsbridge.tailscale.oauth_client_id_env=TS_OAUTH_CLIENT_ID"
-      - "tsbridge.tailscale.oauth_client_secret_env=TS_OAUTH_CLIENT_SECRET"
-      - "tsbridge.tailscale.state_dir=/var/lib/tsbridge"
-      - "tsbridge.tailscale.default_tags=tag:server" # Must match or be owned by your OAuth client's tag
-      - "tsbridge.global.ephemeral=true"
+      - TAILSCALE_TAILNET=bengal-teeth.ts.net
+      - TAILSCALE_OAUTH_CLIENT_ID=${TAILSCALE_OAUTH_CLIENT_ID}
+      - TAILSCALE_OAUTH_CLIENT_SECRET=${TAILSCALE_OAUTH_CLIENT_SECRET}
     restart: unless-stopped
-
-volumes:
-  tsbridge-state:
