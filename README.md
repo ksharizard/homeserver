@@ -5,6 +5,7 @@ My selfhosted docker stack which I use on my laptop for random services.
 | Service | Description |
 |---|---|
 | ArchiSteamFarm | Farms Steam cards and provides a CLI for Steam functions |
+| Aurral | Self-hosted music discovery, library management, and streaming server |
 | beets-flask | Web UI for beets music library management & tagging |
 | DroppedNeedle | Music request and discovery app that downloads via slskd and manages your library |
 | jellyfin | Media streaming server for movies, TV, and music |
@@ -19,6 +20,7 @@ My selfhosted docker stack which I use on my laptop for random services.
 | Sonarr | TV series collection automation and management |
 | Soulbeet | Music downloader, library organizer, and player built on Navidrome and beets |
 | tsbridge | Tailscale mesh VPN integration for Docker containers |
+| Trackhop | Playlist sync across music services, with a web UI and scheduled syncs |
 
 
 ## Installation
