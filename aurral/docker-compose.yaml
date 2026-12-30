@@ -1,0 +1,19 @@
+services:
+  aurral:
+    image: ghcr.io/lklynet/aurral:latest
+    container_name: aurral
+    env_file:
+      - .env
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+    volumes:
+      - ./config/aurral:/config
+      - ${MEDIA_DIRECTORY}:/data:rw
+    restart: unless-stopped
+    labels:
+      docktail.service.enable: true
+      docktail.service.name: aurral
+      docktail.service.port: 3001
+      docktail.service.service-port: 443
+      docktail.service.service-protocol: https

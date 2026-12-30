@@ -1,0 +1,16 @@
+services:
+  koito:
+    image: gabehf/koito:latest
+    user: 1000:1000
+    container_name: koito
+    volumes:
+      - ./config:/etc/koito
+    restart: unless-stopped
+    ports:
+      - 4110:4110
+    labels:
+      docktail.service.enable: true
+      docktail.service.name: koito
+      docktail.service.port: 4110
+      docktail.service.service-port: 443
+      docktail.service.service-protocol: https

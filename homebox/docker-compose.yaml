@@ -1,0 +1,24 @@
+services:
+  homebox:
+    image: ghcr.io/sysadminsmedia/homebox:latest
+    container_name: homebox
+    restart: unless-stopped
+    environment:
+      - HBOX_LOG_LEVEL=info
+      - HBOX_LOG_FORMAT=text
+      - HBOX_WEB_MAX_FILE_UPLOAD=10
+      - HBOX_MODE=production
+      - HBOX_OPTIONS_ALLOW_REGISTRATION=true
+    env_file:
+      - ../.env
+      - .env
+    volumes:
+      - ./data:/data
+    ports:
+      - 7745:7745
+    labels:
+      docktail.service.enable: true
+      docktail.service.name: homebox
+      docktail.service.port: 7745
+      docktail.service.service-port: 443
+      docktail.service.service-protocol: https

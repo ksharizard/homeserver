@@ -1,0 +1,26 @@
+services:
+  pocket-id:
+    image: ghcr.io/pocket-id/pocket-id:v3.5.0
+    container_name: pocket-id
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - pocket-id-data:/app/data
+      - pocket-id-cache:/app/cache
+    healthcheck:
+      test: ["CMD", "/app/pocket-id", "healthcheck"]
+      interval: 90s
+      timeout: 5s
+      retries: 2
+      start_period: 10s
+    labels:
+      docktail.service.enable: true
+      docktail.service.name: pocket-id
+      docktail.service.port: 1411
+      docktail.service.service-port: 443
+      docktail.service.service-protocol: https
+
+volumes:
+  pocket-id-data:
+  pocket-id-cache:

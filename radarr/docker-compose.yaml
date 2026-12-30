@@ -1,0 +1,18 @@
+services:
+  radarr:
+    image: lscr.io/linuxserver/radarr:7.0.3
+    container_name: radarr
+    environment:
+      - PGID=${PGID}
+      - PUID=${PUID}
+      - TZ=${TZ}
+    volumes:
+      - ./config/radarr:/config
+      - ${MEDIA_DIRECTORY}:/data
+    restart: unless-stopped
+    labels:
+      docktail.service.enable: true
+      docktail.service.name: radarr
+      docktail.service.port: 7878
+      docktail.service.service-port: 443
+      docktail.service.service-protocol: https

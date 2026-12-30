@@ -1,0 +1,18 @@
+services:
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:5.3.0
+    container_name: qbittorrent
+    environment:
+      - PGID=${PGID}
+      - PUID=${PUID}
+      - TZ=${TZ}
+    volumes:
+      - ./config/qbittorrent:/config
+      - ${MEDIA_DIRECTORY}/torrents:/data/torrents
+    restart: unless-stopped
+    labels:
+      docktail.service.enable: true
+      docktail.service.name: qbittorrent
+      docktail.service.port: 8080
+      docktail.service.service-port: 443
+      docktail.service.service-protocol: https
