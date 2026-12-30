@@ -1,23 +1,25 @@
 services:
   navidrome:
-    image: deluan/navidrome:0.65.0
+    image: deluan/navidrome:0.66.0
     container_name: navidrome
-    user: 1000:1000
     environment:
+      ND_DATAFOLDER: /config
+      ND_MUSICFOLDER: /data/media/music/
+      ND_BASEURL: https://navidrome.bengal-teeth.ts.net
+      ND_PLUGINS_ENABLED: "true"
+      ND_HIDEPASSWORDLOGIN: "true"
       ND_ARTISTARTPRIORITY: artist.*, album/artist.*, folder.*, external
       ND_ALBUMPLAYCOUNTMODE: "normalized"
       ND_AGENTS: apple-music,deezer
       ND_LYRICSPRIORITY: "nd-lyrics,.lrc,lrclib-lyrics,.txt,embedded"
-      # - ND_LISTENBRAINZ_BASEURL=""
+      ND_LISTENBRAINZ_BASEURL: http://multi-scrobbler:9078/1/
     restart: unless-stopped
     volumes:
-      - ./config/navidrome:/data
-      - ${MEDIA_DIRECTORY}/media/music:/music:rw
+      - ./config/navidrome:/config
+      - ${MEDIA_DIRECTORY}:/data:rw
     labels:
-      tsbridge.enabled: true
-      tsbridge.service.port: 4533
-      tsbridge.service.write_timeout: 0s
-      tsbridge.service.response_header_timeout: 0s
-      tsbridge.service.idle_conn_timeout: 300s
-      tsbridge.service.flush_interval: -1ms
-
+      docktail.service.enable: true
+      docktail.service.name: navidrome
+      docktail.service.port: 4533
+      docktail.service.service-port: 443
+      docktail.service.service-protocol: https
