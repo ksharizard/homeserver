@@ -8,6 +8,8 @@ services:
       - TZ=${TZ}
     volumes:
       - ./config/lidarr:/config
+      - ../scripts/lidarr-enqueue.sh:/scripts/lidarr-enqueue.sh:ro
+      - ../beets/config/beets/import-queue:/beets-queue
       - ${MEDIA_DIRECTORY}:/data
     restart: unless-stopped
     labels:

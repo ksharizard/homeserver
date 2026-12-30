@@ -9,6 +9,23 @@ services:
       - TZ=$TZ
     volumes:
       - ./config/beets:/config
+      - ./config/beets/import-queue:/beets-queue
       - ${MEDIA_DIRECTORY}/media/music:/music
       - ${MEDIA_DIRECTORY}/torrents/slskd/complete:/downloads
+    restart: unless-stopped
+
+  beets-import-worker:
+    image: lscr.io/linuxserver/beets:2.15.0
+    container_name: beets-import-worker
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - ./config/beets:/config
+      - ./config/beets/import-queue:/beets-queue
+      - ${MEDIA_DIRECTORY}/media/music:/music
+      - ${MEDIA_DIRECTORY}/torrents/slskd/complete:/downloads
+      - ../scripts/beets-import-worker.py:/scripts/beets-import-worker.py:ro
+    command: ["python3", "/scripts/beets-import-worker.py"]
     restart: unless-stopped
