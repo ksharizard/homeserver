@@ -1,6 +1,6 @@
 services:
   soulbeet:
-    image: docker.io/docccccc/soulbeet:full@sha256:33d0500cbdff5633fa114f79d5c2d6b29ef32a337a611e5a9840dcdb9937604a
+    image: docker.io/docccccc/soulbeet:full@sha256:6d3672ead5b63a7b7acd9993ebd5aea7a179ec7067fa74fa7352e5b55b6474ee
     container_name: soulbeet
     user: ${PUID}:${PGID}
     environment:
